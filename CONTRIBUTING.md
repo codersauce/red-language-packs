@@ -125,8 +125,13 @@ source validation and grammar-query checks.
 Set that pack's manifest version, merge the change, and push exactly one tag in
 the form `<pack>/v<manifest-version>`. The serialized release workflow builds
 target-specific archives, publishes an immutable GitHub release, merges the
-new entry into the stable `catalog-v1` asset, and leaves every other pack at its
-current version.
+new entry into the stable `catalog-v1` asset, and leaves other active packs at
+their current versions.
+
+The workflow starts from the previously published catalog. Removing an overlay
+stops future builds but leaves its entry in that catalog. The merge script
+excludes `python-language` because Red bundles Python. Keep earlier release
+assets available for users of older Red versions.
 
 ## Indentation rules
 
@@ -150,6 +155,5 @@ python3 scripts/check_indents.py --all --red /path/to/red
 
 The runner uses disposable configuration and grammar-trust stores. It does not
 change the developer's installed packs or trust decisions. Cover an opening
-line, a closing delimiter, and relevant language-specific edge cases. Python
-keeps Red's existing language-aware provider while its queries are migrated.
+line, a closing delimiter, and relevant language-specific edge cases.
 See Red's `docs/LANGUAGES.md` for the versioned query and fixture contract.

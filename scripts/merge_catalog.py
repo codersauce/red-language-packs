@@ -40,6 +40,8 @@ def main() -> int:
                 raise ValueError(f"duplicate target {target} for {package_id}")
             pending[package_id]["artifacts"][target] = artifact
     packages.update(pending)
+    # Red bundles Python. The previous release's catalog still lists the old pack.
+    packages.pop("python-language", None)
     output = {
         "schema_version": 1,
         "packages": [packages[key] for key in sorted(packages)],

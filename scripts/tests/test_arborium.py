@@ -172,26 +172,13 @@ class ArboriumImportTests(unittest.TestCase):
         powershell = arborium.load_overlay(
             arborium.ROOT / "arborium" / "languages" / "powershell.toml"
         )
-        python = arborium.load_overlay(
-            arborium.ROOT / "arborium" / "languages" / "python.toml"
-        )
         swift = arborium.load_overlay(arborium.ROOT / "arborium" / "languages" / "swift.toml")
 
         self.assertEqual(go["lsp"]["command"], "gopls")
         self.assertEqual(json_overlay["lsp"]["command"], "vscode-json-language-server")
         self.assertEqual(powershell["lsp"]["command"], "pwsh")
         self.assertIn("Start-EditorServices -Stdio", powershell["lsp"]["args"][-1])
-        self.assertEqual(python["lsp"]["command"], "pyright-langserver")
         self.assertEqual(swift["lsp"]["command"], "sourcekit-lsp")
-
-    def test_python_pack_covers_source_gui_and_type_stub_files(self) -> None:
-        python = arborium.load_overlay(
-            arborium.ROOT / "arborium" / "languages" / "python.toml"
-        )
-
-        self.assertEqual(python["language"]["extensions"], ["py", "pyw", "pyi"])
-        self.assertIn("pyrightconfig.json", python["lsp"]["root_markers"])
-        self.assertIn("pyproject.toml", python["lsp"]["root_markers"])
 
     def test_reviewed_language_inventory_includes_each_independent_requested_pack(self) -> None:
         self.assertEqual(
@@ -209,7 +196,6 @@ class ArboriumImportTests(unittest.TestCase):
                 "kotlin",
                 "php",
                 "powershell",
-                "python",
                 "sql",
                 "svelte",
                 "swift",
