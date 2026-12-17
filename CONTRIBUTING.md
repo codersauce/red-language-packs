@@ -6,6 +6,30 @@ metadata, license, grammar provenance, pinned upstream revision, and release
 build. It does not grant runtime trust to native grammar code; every user keeps
 that approval boundary locally.
 
+## Try the Elm example
+
+Use a fresh checkout, Python 3.13, Node.js, a C compiler, and Tree-sitter CLI 0.25.10. Check `tree-sitter --version`. If needed, install that version with `cargo install tree-sitter-cli --version 0.25.10 --locked` or point `TREE_SITTER` at a matching executable.
+
+[The Elm example](examples/elm.toml) lives outside the release inventory. Its overlay tells Red which files to match and gives the builder a small module with expected highlights. Review [the pinned grammar and its license](https://github.com/elm-tooling/tree-sitter-elm/tree/d0bec479c0422ed5eb01467790bd3912142fe987) before building. The builder loads the compiled library to check its exported symbol.
+
+```shell
+cp -n examples/elm.toml arborium/languages/elm.toml
+python3 scripts/arborium.py sync elm
+PYTHONPATH=scripts python3 scripts/validate_pack.py packs/elm
+PYTHONPATH=scripts python3 scripts/build_grammar.py elm
+python3 scripts/arborium.py sync elm --check
+```
+
+Inspect `packs/elm/red-plugin.toml` and the sample in `packs/elm/example/Greeting.elm`. The builder checks that the query captures `greet` as a function and `Hello, ` as string content. Put any extra highlighting rules in `packs/elm/queries/highlights.scm`. Sync preserves that file and regenerates the base query, manifest and sample from their sources.
+
+To try the checkout in Red, run `red plugin install --path packs/elm`. The installation points to this directory. If you trust this build, run `red language trust elm`, then `red packs/elm/example/Greeting.elm`. Check that `:syntax` shows the Elm highlighter. To undo the test, run `red language untrust elm` and `red plugin remove elm-language` before deleting the checkout.
+
+## Adapt the example
+
+Check `arborium/inventory.json` for the language ID, eligibility and source revision. For an eligible language, create `arborium/languages/<id>.toml` from the example. Replace both IDs, file selectors, parser symbol, comment syntax, copyright notices, sample and capture expectations. Keep `validation.source` so sync creates the pack directory. See [HTML](arborium/languages/html.toml) for optional tools or [standalone sources](#standalone-sources-and-companion-grammars) for a grammar missing from the inventory.
+
+Before contributing a new pack, add it to the README and the expected inventory in `scripts/tests/test_arborium.py`. Record which tools, host API and indentation rules it supports there and in `scripts/tests/test_indentation.py`. A local example can pass its build while these repository-wide tests still expect the previous set of packs.
+
 ## Required files
 
 A pack must contain:

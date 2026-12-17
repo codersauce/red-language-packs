@@ -1,0 +1,39 @@
+# Copy to arborium/languages/elm.toml in a clean checkout to try the guide.
+# This example stays outside the list of packs that CI builds and releases.
+[package]
+id = "elm-language"
+name = "Elm language support"
+version = "0.1.0"
+red_api = "^0.10.0"
+description = "Elm syntax highlighting and line comments"
+license = "MIT"
+catalog_tier = "curated"
+
+[language]
+id = "elm"
+extensions = ["elm"]
+comment = "-- %s"
+indent_width = 4
+symbol = "tree_sitter_elm"
+highlight_overlay = "queries/highlights.scm"
+minimum_capture_scopes = ["comment.elm", "function.elm", "keyword.other.elm", "string.elm"]
+
+# LICENSE.md in the tree-sitter-elm revision pinned by arborium/inventory.json.
+[provenance]
+copyright = ["Copyright (c) 2018 Kolja Lampe"]
+
+[validation]
+sample = "example/Greeting.elm"
+source = '''module Greeting exposing (greet)
+
+-- Say hello to a reader.
+greet : String -> String
+greet name =
+    "Hello, " ++ name
+'''
+reject_parse_errors = true
+required_captures = ["comment.elm", "function.elm", "keyword.other.elm", "string.elm"]
+capture_assertions = [
+    { capture = "function.elm", text = "greet" },
+    { capture = "string.elm", text = "Hello, " },
+]
