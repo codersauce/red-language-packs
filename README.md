@@ -6,22 +6,30 @@ This repository is the shared authoring and release home. Every directory under
 `packs/` remains an independent Red package with its own manifest, version, release,
 installation state, and native-grammar approval boundary.
 
+## Add a language
+
+For a first pack, start with [the Elm example](examples/elm.toml). It adds syntax highlighting and line comments without a language server. Follow the [local walkthrough](CONTRIBUTING.md#try-the-elm-example) to build and test it.
+
+To work with Codex, open this checkout and try the [add-red-language skill](.agents/skills/add-red-language/SKILL.md) with this prompt.
+
+> Use $add-red-language to add syntax highlighting for .elm files. Start with the Elm example, verify the captures, and leave installation to me.
+
 ## Packs
 
 - `packs/c` — C highlighting and clangd integration.
 - `packs/c-sharp` — C# highlighting and C# language server integration.
 - `packs/cpp` — C++ highlighting, inherited C queries, and clangd integration.
 - `packs/css` — CSS highlighting and CSS language server integration.
-- `packs/dockerfile` — Dockerfile and Containerfile highlighting.
+- `packs/dockerfile` — Dockerfile and Containerfile highlighting with Docker language server integration.
 - `packs/go` — Go highlighting and gopls integration.
-- `packs/html` — HTML highlighting with embedded CSS and JavaScript.
+- `packs/html` — HTML highlighting with embedded CSS and JavaScript, plus HTML language server integration.
 - `packs/java` — Java highlighting and JDTLS integration.
 - `packs/json` — JSON and JSONC highlighting and JSON language server integration.
 - `packs/kotlin` — Kotlin highlighting and Kotlin language server integration.
 - `packs/php` — PHP highlighting and Intelephense integration.
 - `packs/powershell` — PowerShell highlighting and PowerShell Editor Services integration.
 - `packs/sql` — SQL highlighting and SQL language server integration.
-- `packs/svelte` — Svelte highlighting with embedded scripts and styles.
+- `packs/svelte` — Svelte highlighting with embedded scripts and styles, plus Svelte language server integration.
 - `packs/swift` — Swift highlighting and SourceKit-LSP integration.
 - `packs/tmux` — tmux configuration and embedded format-string highlighting.
 - `packs/vue` — Vue single-file component highlighting and Vue language server integration.
