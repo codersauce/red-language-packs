@@ -162,6 +162,9 @@ older Red versions can still install the pack.
    tested version of that tool, add its `version` and `integrity` in the
    pin's optional `releases` array. Test every version with the same plugins.
    A newer registry version alone does not authorize a download.
+   Run `python3 scripts/check_tool_pins.py` to verify the published tarballs,
+   package identities and exported commands. This check needs registry access
+   and npm. It does not install or execute the downloaded tools.
 3. Use a manual entry for a tool that depends on a system SDK or lacks a
    tested installer. Include setup instructions, any required component and
    an upstream repository when its release tags identify the tool. For
