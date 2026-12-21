@@ -3,6 +3,7 @@ import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import arborium
 import tool_metadata
@@ -39,12 +40,17 @@ class ToolMetadataTests(unittest.TestCase):
                     self.assertFalse(path.exists())
                     continue
                 data = read(path)
-                self.assertEqual(data["schema_version"], 1)
-                self.assertEqual({k: set(v) for k, v in data["languages"].items()}, expected)
-                for values in data["languages"].values():
-                    for entry in values.values():
-                        self.assertIn(entry["method"], {"manual", "npm"})
-                        self.assertTrue(entry["instructions"])
+                self.assertEqual(data["schema_version"], 2 if "tools" in data else 1)
+                self.assertEqual(set(data["languages"]), set(expected))
+                for lang, roles in expected.items():
+                    values = data["languages"][lang]
+                    self.assertEqual(set(values) - {"default_profile", "profiles"}, roles)
+                    for role in roles:
+                        self.assertIn(values[role]["method"], {"manual", "npm"})
+                        self.assertTrue(values[role]["instructions"])
+                    if "profiles" in values:
+                        primary = values["profiles"][values["default_profile"]]["primary"]
+                        self.assertEqual(data["tools"][primary]["command"], manifest["languages"][lang]["lsp"]["command"])
 
     def test_shared_servers_and_formatter_plugins(self):
         for name in ["html", "json"]:
@@ -97,3 +103,60 @@ class ToolMetadataTests(unittest.TestCase):
             path.write_text("schema_version = 2")
             with self.assertRaisesRegex(ValueError, "missing or stale"):
                 validate_pack.validate(pack)
+
+
+class ProfileTests(unittest.TestCase):
+    def setUp(self):
+        # Synthetic combinations exercise the schema without advertising
+        # untested alternatives in a released pack.
+        self.overlay = read(arborium.ROOT / "arborium/languages/html.toml")
+        self.overlay["language"]["default_profile"] = "standard"
+        self.overlay["profiles"] = {
+            "standard": {"primary": "html", "formatter": "format"},
+            "alternative": {"primary": "other", "companions": ["html"]},
+        }
+        self.overlay["tools"] = {
+            "html": {"requires": ["shared"]},
+            "other": {"command": "clangd", "install": "clangd", "requires": ["shared"], "optional": ["src"]},
+            "shared": {"command": "gofmt", "install": "gofmt"},
+            "src": {"method": "rustup-component", "component": "rust-src", "scope": "project-toolchain"},
+        }
+
+    def test_sync_and_validation_keep_v1_launch_and_pins_in_v2(self):
+        with tempfile.TemporaryDirectory() as temp:
+            pack = Path(temp) / "packs/html"
+            shutil.copytree(arborium.ROOT / "packs/html", pack, ignore=shutil.ignore_patterns("grammars"))
+            with patch.object(arborium, "ROOT", Path(temp)):
+                arborium.sync_tools(self.overlay, check=False)
+                arborium.sync_tools(self.overlay, check=True)
+            with patch.object(validate_pack, "load_overlay", return_value=self.overlay):
+                validate_pack.validate(pack)
+            data = read(pack / "red-tools.toml")
+            self.assertEqual(data["schema_version"], 2)
+            lang = data["languages"]["html"]
+            self.assertEqual(lang["profiles"]["alternative"]["companions"], ["html"])
+            tools = data["tools"]
+            self.assertEqual(tools["html"]["args"], self.overlay["lsp"]["args"])
+            self.assertEqual(tools["format"]["integrity"], lang["formatter"]["integrity"])
+            self.assertEqual(tools["html"]["requires"], tools["other"]["requires"])
+            self.assertNotIn("install", tools["other"])
+            self.assertEqual(tools["src"]["component"], "rust-src")
+            self.assertNotIn("default_profile", read(pack / "red-plugin.toml")["languages"]["html"])
+
+    def test_invalid_profiles_fail_before_release(self):
+        for node, field, value in [
+            ("html", "requires", ["missing"]),
+            ("html", "command", "another-server"),
+            ("shared", "optional", ["other"]),
+            ("other", "optional", ["shared"]),
+            ("other", "install", "unknown"),
+            ("other", "script", "anything"),
+            ("src", "component", "anything"),
+        ]:
+            with self.subTest(node=node, field=field):
+                with patch.dict(self.overlay["tools"][node], {field: value}), self.assertRaises(ValueError):
+                    tool_metadata.render_tools([self.overlay])
+        with patch.dict(self.overlay["profiles"]["alternative"], {"companions": ["other"]}), self.assertRaises(ValueError):
+            tool_metadata.render_tools([self.overlay])
+        with patch.dict(self.overlay["language"], {"default_profile": "typo"}), self.assertRaises(ValueError):
+            tool_metadata.render_tools([self.overlay])

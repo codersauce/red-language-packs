@@ -180,6 +180,61 @@ from this metadata. Changing the download source or version requires a new
 pack release. The archive includes `red-tools.toml` alongside the manifest
 and queries.
 
+### Alternative servers and prerequisites
+
+Use schema v1 for a single server and formatter. To offer a choice, add
+`default_profile = "standard"` to the overlay's existing `[language]` table.
+Declare named profiles and tools at the top level of that same overlay.
+The generator then writes schema v2 in `red-tools.toml`. The manifest and
+catalog retain their existing format and default commands.
+
+This example shows the structure for a pack that already declares an LSP.
+Replace the example commands and pin names with reviewed entries from
+`arborium/tools.toml`.
+
+```toml
+[profiles.standard]
+primary = "server"
+
+[profiles.alternative]
+primary = "second"
+companions = ["lint"]
+
+[tools.second]
+command = "second-server"
+args = ["--stdio"]
+install = "second-server"
+requires = ["sdk"]
+
+[tools.lint]
+command = "lint-server"
+install = "lint-server"
+requires = ["sdk"]
+
+[tools.sdk]
+command = "sample-sdk"
+install = "sample-sdk"
+```
+
+- The default primary inherits the overlay's `[lsp]` command, arguments
+  and installation pin. To add dependencies, put `requires` or `optional`
+  under `[tools.server]`. Leave its command and pin in `[lsp]`.
+- Omit `formatter` to manage formatting independently. If the default
+  profile specifies a formatter ID, it inherits `[formatter]` in the same
+  way. Another profile can reuse that ID or select a different tool.
+- `requires` names prerequisites. `optional` names extra tools.
+  `companions` names optional servers in priority order. Red includes
+  transitive requirements and shares each tool ID within the selected group.
+- For a rustup dependency, use `method = "rustup-component"`,
+  `component = "rust-src"` or `"rust-analyzer"`, and
+  `scope = "project-toolchain"`. Other entries use reviewed npm or manual pins.
+- The generator rejects unknown IDs, cycles, conflicting commands and unused
+  declarations. `off` and `custom` are reserved profile names.
+
+Run the sync, validation and isolated checks above. Try each profile in two
+projects, including with optional servers disabled. Confirm that older Red
+versions still launch the manifest's default server and formatter.
+
 ## Releasing one pack
 
 Set that pack's manifest version, merge the change, and push exactly one tag in
