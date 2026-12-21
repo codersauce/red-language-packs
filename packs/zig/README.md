@@ -4,16 +4,19 @@ Zig syntax highlighting, ZLS integration, and zig fmt formatting.
 
 ## Install
 
+The grammar runs native code in Red. If you trust the release, install and approve it in one step.
+
 ```shell
-red plugin install --catalog zig-language
-red language trust zig
+red plugin install --catalog zig-language --trust-native-grammars
 ```
 
-Native grammar approval is explicit and tied to the exact installed grammar digest. The optional [Zig Language Server](https://github.com/zigtools/zls) language server is launched through `zls`. Install a ZLS release compatible with your Zig toolchain and ensure `zls` is available on `PATH`. Syntax highlighting works without it.
+On Red builds with language tools, `red language tools zig` shows setup options from [red-tools.toml](red-tools.toml). Older builds can use tools on `PATH`.
 
-The optional [zig fmt](https://ziglang.org/documentation/master/) formatter is launched through `zig` and receives the document on standard input. Install Zig and ensure `zig` is available on `PATH`. Formatting is available through `Space f`; enable `formatting.on_save` to run it before writes.
+The optional [Zig Language Server](https://github.com/zigtools/zls) language server is launched through `zls`. Install a ZLS release compatible with your Zig toolchain and ensure `zls` is available on `PATH`. Syntax highlighting works without it.
 
-For local development:
+The optional [zig fmt](https://ziglang.org/documentation/master/) formatter is launched through `zig` and receives the document on standard input. Install Zig and ensure `zig` is available on `PATH`. Use `Space f` to format or enable `formatting.on_save` to run it before writes.
+
+To try a local build you trust, run these commands from the repository root.
 
 ```shell
 python3 scripts/build_grammar.py zig

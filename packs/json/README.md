@@ -4,16 +4,19 @@ JSON and JSONC syntax highlighting and JSON language server integration.
 
 ## Install
 
+The grammar runs native code in Red. If you trust the release, install and approve it in one step.
+
 ```shell
-red plugin install --catalog json-language
-red language trust json
+red plugin install --catalog json-language --trust-native-grammars
 ```
 
-Native grammar approval is explicit and tied to the exact installed grammar digest. The optional `vscode-json-language-server` language server is discovered on `PATH`; syntax highlighting works without it.
+On Red builds with language tools, `red language tools json` shows setup options from [red-tools.toml](red-tools.toml). Older builds can use tools on `PATH`.
 
-The optional [Prettier](https://prettier.io/docs/cli/) formatter is launched through `prettier` and receives the document on standard input. Install Prettier locally or globally so `prettier` is available. Formatting is available through `Space f`; enable `formatting.on_save` to run it before writes.
+Syntax highlighting works without the optional `vscode-json-language-server` language server.
 
-For local development:
+The optional [Prettier](https://prettier.io/docs/cli/) formatter is launched through `prettier` and receives the document on standard input. Install Prettier locally or globally so `prettier` is available. Use `Space f` to format or enable `formatting.on_save` to run it before writes.
+
+To try a local build you trust, run these commands from the repository root.
 
 ```shell
 python3 scripts/build_grammar.py json

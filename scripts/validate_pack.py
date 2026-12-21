@@ -11,6 +11,7 @@ import tomllib
 from pathlib import Path, PurePosixPath
 
 from arborium import grammar_overlays, is_standalone, load_overlay, source_patch_paths
+from tool_metadata import render_tools
 
 
 IDENTIFIER = re.compile(r"^[a-z0-9_-]+$")
@@ -167,6 +168,16 @@ def validate(pack: Path) -> dict:
             fail(f"{pack}: missing {required}")
     if overlay is not None:
         validate_arborium_overlay(pack, manifest, catalog, overlay)
+    sidecar = pack / "red-tools.toml"
+    if sidecar.is_symlink():
+        fail(f"{sidecar}: symlinks are not allowed")
+    tools = render_tools(grammar_overlays(overlay)) if overlay is not None else None
+    if tools is not None:
+        if (not sidecar.is_file() or sidecar.stat().st_size > 262144
+                or sidecar.read_text(encoding="utf-8") != tools):
+            fail(f"{sidecar}: missing or stale tool metadata")
+    elif sidecar.exists():
+        fail(f"{sidecar}: no reviewed tools in overlay")
     return manifest
 
 

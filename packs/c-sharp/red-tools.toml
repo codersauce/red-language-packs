@@ -1,0 +1,12 @@
+schema_version = 1
+
+[languages.c-sharp.lsp]
+method = "manual"
+upstream = { github = "razzmatazz/csharp-language-server" }
+instructions = "Install a compatible .NET SDK and the csharp-ls .NET tool. Add the tools directory to PATH. See https://github.com/razzmatazz/csharp-language-server."
+
+[languages.c-sharp.formatter]
+method = "manual"
+components = ["CSharpier"]
+upstream = { github = "belav/csharpier" }
+instructions = "Install the .NET SDK and the CSharpier .NET tool, locally or globally. Check dotnet csharpier format from the project. See https://csharpier.com/docs/CLI."

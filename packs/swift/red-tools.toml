@@ -1,0 +1,10 @@
+schema_version = 1
+
+[languages.swift.lsp]
+method = "manual"
+instructions = "Use sourcekit-lsp from the active Swift toolchain. On macOS, check the selected Xcode developer directory. See https://www.swift.org/install/."
+
+[languages.swift.formatter]
+method = "manual"
+components = ["swift-format"]
+instructions = "Choose a Swift toolchain that supports swift format. Check the subcommand with that toolchain. See https://github.com/swiftlang/swift-format."

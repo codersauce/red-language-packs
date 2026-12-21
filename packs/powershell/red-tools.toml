@@ -1,0 +1,13 @@
+schema_version = 1
+
+[languages.powershell.lsp]
+method = "manual"
+components = ["PowerShellEditorServices"]
+upstream = { github = "PowerShell/PowerShellEditorServices" }
+instructions = "Install PowerShell and put PowerShellEditorServices on the module path used by pwsh. See https://github.com/PowerShell/PowerShellEditorServices#usage."
+
+[languages.powershell.formatter]
+method = "manual"
+components = ["PSScriptAnalyzer"]
+upstream = { github = "PowerShell/PSScriptAnalyzer" }
+instructions = "Install the PSScriptAnalyzer module for pwsh. It must provide Invoke-Formatter. See https://github.com/PowerShell/PSScriptAnalyzer."

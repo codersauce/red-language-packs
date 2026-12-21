@@ -1,0 +1,137 @@
+# Reviewed tool sources. Each language opts into a named source in its overlay.
+
+[npm."@prettier/plugin-php"]
+version = "0.26.0"
+integrity = "sha512-qaKv27XSAPSnEpieY+H6Ktgzn7bQIjPKYmVWDVY4pJwnm7E1RC0whzMYHidWlfyyZK3qpnY7HPnjmecTnNC/uA=="
+
+[npm."@vue/language-server"]
+commands = ["vue-language-server"]
+instructions = "Use Node.js and npm with a compatible project version of TypeScript. See https://github.com/vuejs/language-tools."
+version = "3.4.1"
+integrity = "sha512-BLc5FrNs5DIumMQ1ZGu0GVTQrXDV44jAQhbLmJjgsDFU5tbBhezlAwkrzf7M+blZbNIMXwCUNxJk/3CMYpkKyQ=="
+
+[npm."dockerfile-language-server-nodejs"]
+commands = ["docker-langserver"]
+instructions = "Use Node.js and npm with dockerfile-language-server-nodejs. Its executable is docker-langserver."
+version = "0.15.0"
+integrity = "sha512-iS3GUUAn1bC3sDdLyg6CUnIaVQfViJBh+FhWBPftK6kJkhUMxFG2sr25OqMVaZgRsVuJEoNpflgJN3FCbkA01A=="
+
+[npm."intelephense"]
+commands = ["intelephense"]
+instructions = "Use Node.js and npm. Check the Intelephense license and feature availability at https://intelephense.com/."
+version = "1.18.5"
+integrity = "sha512-dqCH1YNCRlHGBLND+iUFjBJlGwM4pPimX2jm8AaP/6K2WZNM2K2+E8dOWCD3ZYMP2zC2ICBD9Soe2oxKtU9d9A=="
+
+[npm."prettier"]
+commands = ["prettier"]
+instructions = "Use Node.js and npm. In a project installation, include any required plugins in the same project as Prettier."
+version = "3.10.3"
+integrity = "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="
+
+[npm."prettier-plugin-svelte"]
+version = "4.2.0"
+integrity = "sha512-VgUFSR6+7/KLloVSIgKMwY/9OFxaixY/xsOBUCP95ZKaxSa6JBtLKzq6L1L/Tw6Jc1C7K+op7D1Yu5qD+YdPHA=="
+
+[npm."svelte-language-server"]
+commands = ["svelteserver"]
+instructions = "Use Node.js and npm. Check the server's Svelte and TypeScript peer dependencies against your project."
+version = "0.19.0"
+integrity = "sha512-Jdb9hXrAYEAwG6Kgy7cCm9ARu/IdTfPXCOg6kT9nGEvKqsBpNWZTpS7x2t3KNF8rZIsUnpcL+xdFgxr8cLXMPQ=="
+
+[npm."vscode-langservers-extracted"]
+commands = ["vscode-css-language-server", "vscode-html-language-server", "vscode-json-language-server"]
+instructions = "Use Node.js and npm. The vscode-langservers-extracted package provides the CSS, HTML and JSON servers."
+version = "4.10.0"
+integrity = "sha512-EFf9uQI4dAKbzMQFjDvVm1xJq1DXAQvBEuEfPGrK/xzfsL5xWTfIuRr90NgfmqwO+IEt6vLZm9EOj6R66xIifg=="
+
+[manual.clang-format]
+commands = ["clang-format"]
+instructions = "Install clang-format from LLVM for your platform. Match the major version used by your project. See https://clang.llvm.org/docs/ClangFormat.html."
+
+[manual.clangd]
+commands = ["clangd"]
+instructions = "Install clangd from LLVM for your platform or use the copy from your C/C++ toolchain. See https://clangd.llvm.org/installation."
+github = "clangd/clangd"
+
+[manual.csharp-ls]
+commands = ["csharp-ls"]
+instructions = "Install a compatible .NET SDK and the csharp-ls .NET tool. Add the tools directory to PATH. See https://github.com/razzmatazz/csharp-language-server."
+github = "razzmatazz/csharp-language-server"
+
+[manual.csharpier]
+commands = ["dotnet"]
+instructions = "Install the .NET SDK and the CSharpier .NET tool, locally or globally. Check dotnet csharpier format from the project. See https://csharpier.com/docs/CLI."
+components = ["CSharpier"]
+github = "belav/csharpier"
+
+[manual.dockerfmt]
+commands = ["dockerfmt"]
+instructions = "Install dockerfmt for your platform using https://github.com/reteps/dockerfmt. Check that dockerfmt can read a Dockerfile from standard input."
+github = "reteps/dockerfmt"
+
+[manual.gofmt]
+commands = ["gofmt"]
+instructions = "Install a Go SDK matching the project. Its bin directory provides gofmt. See https://go.dev/dl/."
+
+[manual.google-java-format]
+commands = ["google-java-format"]
+instructions = "Install google-java-format for your platform or use a launcher with a compatible JDK. See https://github.com/google/google-java-format."
+github = "google/google-java-format"
+
+[manual.gopls]
+commands = ["gopls"]
+instructions = "Choose a gopls release compatible with the Go version in your project. Install it using the Go toolchain and add the resulting bin directory to PATH. See https://go.dev/gopls/."
+
+[manual.jdtls]
+commands = ["jdtls"]
+instructions = "Install Eclipse JDT Language Server and a compatible JDK. Make the jdtls launcher available on PATH. See https://github.com/eclipse-jdtls/eclipse.jdt.ls."
+
+[manual.kotlin-language-server]
+commands = ["kotlin-language-server"]
+instructions = "Install a compatible JDK and the kotlin-language-server launcher. See https://github.com/fwcd/kotlin-language-server."
+github = "fwcd/kotlin-language-server"
+
+[manual.ktlint]
+commands = ["ktlint"]
+instructions = "Install ktlint with the Java runtime required by your release. See https://github.com/ktlint/ktlint."
+github = "ktlint/ktlint"
+
+[manual.powershell-editor-services]
+commands = ["pwsh"]
+instructions = "Install PowerShell and put PowerShellEditorServices on the module path used by pwsh. See https://github.com/PowerShell/PowerShellEditorServices#usage."
+components = ["PowerShellEditorServices"]
+github = "PowerShell/PowerShellEditorServices"
+
+[manual.psscriptanalyzer]
+commands = ["pwsh"]
+instructions = "Install the PSScriptAnalyzer module for pwsh. It must provide Invoke-Formatter. See https://github.com/PowerShell/PSScriptAnalyzer."
+components = ["PSScriptAnalyzer"]
+github = "PowerShell/PSScriptAnalyzer"
+
+[manual.sourcekit-lsp]
+commands = ["sourcekit-lsp"]
+instructions = "Use sourcekit-lsp from the active Swift toolchain. On macOS, check the selected Xcode developer directory. See https://www.swift.org/install/."
+
+[manual.sqlfluff]
+commands = ["sqlfluff"]
+instructions = "Install SQLFluff in a project virtual environment and configure the SQL dialect. See https://docs.sqlfluff.com/en/stable/gettingstarted.html."
+github = "sqlfluff/sqlfluff"
+
+[manual.sqls]
+commands = ["sqls"]
+instructions = "Install sqls for your platform and configure database connections separately. See https://github.com/sqls-server/sqls."
+github = "sqls-server/sqls"
+
+[manual.swift-format]
+commands = ["swift"]
+instructions = "Choose a Swift toolchain that supports swift format. Check the subcommand with that toolchain. See https://github.com/swiftlang/swift-format."
+components = ["swift-format"]
+
+[manual.zig]
+commands = ["zig"]
+instructions = "Use zig fmt from the project's Zig compiler. Get a compatible toolchain from https://ziglang.org/download/."
+
+[manual.zls]
+commands = ["zls"]
+instructions = "Select ZLS for the Zig compiler version used by your project. See https://zigtools.org/zls/install/."
+github = "zigtools/zls"

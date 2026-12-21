@@ -4,16 +4,19 @@ SQL syntax highlighting, query navigation, and SQL language server integration.
 
 ## Install
 
+The grammar runs native code in Red. If you trust the release, install and approve it in one step.
+
 ```shell
-red plugin install --catalog sql-language
-red language trust sql
+red plugin install --catalog sql-language --trust-native-grammars
 ```
 
-Native grammar approval is explicit and tied to the exact installed grammar digest. The optional `sqls` language server is discovered on `PATH`; syntax highlighting works without it.
+On Red builds with language tools, `red language tools sql` shows setup options from [red-tools.toml](red-tools.toml). Older builds can use tools on `PATH`.
 
-The optional [SQLFluff](https://docs.sqlfluff.com/en/stable/reference/cli.html) formatter is launched through `sqlfluff` and receives the document on standard input. Install SQLFluff and ensure `sqlfluff` is available on `PATH`. Formatting is available through `Space f`; enable `formatting.on_save` to run it before writes.
+Syntax highlighting works without the optional `sqls` language server.
 
-For local development:
+The optional [SQLFluff](https://docs.sqlfluff.com/en/stable/reference/cli.html) formatter is launched through `sqlfluff` and receives the document on standard input. Install SQLFluff and ensure `sqlfluff` is available on `PATH`. Use `Space f` to format or enable `formatting.on_save` to run it before writes.
+
+To try a local build you trust, run these commands from the repository root.
 
 ```shell
 python3 scripts/build_grammar.py sql

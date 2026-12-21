@@ -6,10 +6,10 @@ Recognizes the exact filenames `.tmux.conf`, `tmux.conf`, `.tmux.conf.local`, `t
 
 ## Install
 
+Once published in the catalog, you can install and approve all native grammars in this package together. Use this option only for a build you trust.
+
 ```shell
-red plugin install --catalog tmux-language
-red language trust tmux
-red language trust tmuxf
+red plugin install --catalog tmux-language --trust-native-grammars
 ```
 
 Native grammar approval is tied to each installed grammar's exact digest. No language server or formatter is required.
@@ -24,7 +24,7 @@ red packs/tmux/example/.tmux.conf
 
 ## Embedded languages
 
-This package includes `tmuxf` for embedded syntax. Each grammar has its own digest and trust decision. Companion grammars with empty filename and extension lists do not claim files automatically; they remain selectable in Red's language picker.
+This package includes `tmuxf` for embedded syntax. Each grammar has its own digest. Companion grammars with empty filename and extension lists do not claim files automatically; they remain selectable in Red's language picker.
 
 ## Grammar provenance
 

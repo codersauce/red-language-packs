@@ -1,0 +1,10 @@
+schema_version = 1
+
+[languages.c.lsp]
+method = "manual"
+upstream = { github = "clangd/clangd" }
+instructions = "Install clangd from LLVM for your platform or use the copy from your C/C++ toolchain. See https://clangd.llvm.org/installation."
+
+[languages.c.formatter]
+method = "manual"
+instructions = "Install clang-format from LLVM for your platform. Match the major version used by your project. See https://clang.llvm.org/docs/ClangFormat.html."

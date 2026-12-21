@@ -1,0 +1,10 @@
+schema_version = 1
+
+[languages.java.lsp]
+method = "manual"
+instructions = "Install Eclipse JDT Language Server and a compatible JDK. Make the jdtls launcher available on PATH. See https://github.com/eclipse-jdtls/eclipse.jdt.ls."
+
+[languages.java.formatter]
+method = "manual"
+upstream = { github = "google/google-java-format" }
+instructions = "Install google-java-format for your platform or use a launcher with a compatible JDK. See https://github.com/google/google-java-format."

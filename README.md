@@ -46,9 +46,11 @@ red plugin install --catalog swift-language
 red plugin install --catalog zig-language
 ```
 
-Native grammar approval remains a separate, digest-bound user decision. Add
-`--trust-native-grammars` only when you intend to load the verified grammar
-bytes in Red's process.
+Grammars run native code inside Red. Builds with interactive approval trust
+the exact grammar bytes during an interactive install. Use
+`--no-trust-native-grammars` on those builds to inspect a pack first. On
+Red 0.16.3 or in scripts, use `--trust-native-grammars` to approve a build
+you trust during installation.
 
 Red now bundles Python. If your editor still needs the standalone pack,
 download the [Python v0.3.0 bundle](https://github.com/codersauce/red-language-packs/releases/tag/python/v0.3.0)
@@ -100,11 +102,27 @@ Use `scripts/validate_pack.py packs/go` to validate source metadata and
 consumed by Red's curated catalog. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 the pack contract and review checklist.
 
-Every language server is optional and launched through a command discovered on
-`PATH`: for example, Go uses `gopls`, Swift uses its toolchain-provided
-`sourcekit-lsp`, C/C++ share `clangd`, and PowerShell Editor Services runs as a
-module through `pwsh`. Language servers are never downloaded or bundled with
-grammar packages.
+## Optional servers and formatters
+
+On builds with language tools, `red language tools html` shows the installed
+server and formatter and their setup options. To select or install a tool,
+open **Tools** for the package in `:plugins`. Grammar approval never authorizes
+installing external software.
+
+Each pack with tools includes a generated `red-tools.toml`. The table shows
+which roles have pinned npm versions. These require Node.js and npm. The
+remaining roles include setup instructions for the project's toolchain,
+including any additional modules and subcommands.
+
+| Packs | Language server | Formatter |
+|---|---|---|
+| CSS, HTML, JSON, PHP, Svelte, Vue | npm | npm |
+| Dockerfile | npm | Manual |
+| C, C++, C#, Go, Java, Kotlin, PowerShell, SQL, Swift, Zig | Manual | Manual |
+| tmux, including tmuxf | None | None |
+
+Red 0.16.3 ignores this file and can still use the tools on your `PATH`.
+See the [authoring guide](CONTRIBUTING.md#optional-tool-installation).
 
 ### tmux
 

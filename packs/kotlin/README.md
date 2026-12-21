@@ -4,16 +4,19 @@ Kotlin syntax highlighting, Gradle project detection, and Kotlin language server
 
 ## Install
 
+The grammar runs native code in Red. If you trust the release, install and approve it in one step.
+
 ```shell
-red plugin install --catalog kotlin-language
-red language trust kotlin
+red plugin install --catalog kotlin-language --trust-native-grammars
 ```
 
-Native grammar approval is explicit and tied to the exact installed grammar digest. The optional `kotlin-language-server` language server is discovered on `PATH`; syntax highlighting works without it.
+On Red builds with language tools, `red language tools kotlin` shows setup options from [red-tools.toml](red-tools.toml). Older builds can use tools on `PATH`.
 
-The optional [ktlint](https://ktlint.github.io/ktlint/latest/install/cli/) formatter is launched through `ktlint` and receives the document on standard input. Install ktlint and ensure `ktlint` is available on `PATH`. Formatting is available through `Space f`; enable `formatting.on_save` to run it before writes.
+Syntax highlighting works without the optional `kotlin-language-server` language server.
 
-For local development:
+The optional [ktlint](https://ktlint.github.io/ktlint/latest/install/cli/) formatter is launched through `ktlint` and receives the document on standard input. Install ktlint and ensure `ktlint` is available on `PATH`. Use `Space f` to format or enable `formatting.on_save` to run it before writes.
+
+To try a local build you trust, run these commands from the repository root.
 
 ```shell
 python3 scripts/build_grammar.py kotlin

@@ -1,7 +1,7 @@
 [package]
 id = "css-language"
 name = "CSS language support"
-version = "0.3.0"
+version = "0.4.0"
 red_api = "^0.12.0"
 description = "CSS syntax highlighting, selector support, and CSS language server integration"
 license = "MIT"
@@ -22,12 +22,14 @@ minimum_capture_scopes = ["property", "punctuation.bracket", "string.special", "
 copyright = ["Copyright (c) 2018 Max Brunsfeld"]
 
 [lsp]
+install = "vscode-langservers-extracted"
 command = "vscode-css-language-server"
 args = ["--stdio"]
 root_markers = ["package.json", ".git"]
 purpose = "CSS completion, diagnostics, hover documentation, and formatting"
 
 [formatter]
+install = "prettier"
 name = "Prettier"
 command = "prettier"
 args = ["--stdin-filepath", "{file}"]

@@ -1,0 +1,10 @@
+schema_version = 1
+
+[languages.zig.lsp]
+method = "manual"
+upstream = { github = "zigtools/zls" }
+instructions = "Select ZLS for the Zig compiler version used by your project. See https://zigtools.org/zls/install/."
+
+[languages.zig.formatter]
+method = "manual"
+instructions = "Use zig fmt from the project's Zig compiler. Get a compatible toolchain from https://ziglang.org/download/."
