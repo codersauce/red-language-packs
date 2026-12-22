@@ -22,7 +22,7 @@ python3 scripts/arborium.py sync elm --check
 
 Inspect `packs/elm/red-plugin.toml` and the sample in `packs/elm/example/Greeting.elm`. The builder checks that the query captures `greet` as a function and `Hello, ` as string content. Put any extra highlighting rules in `packs/elm/queries/highlights.scm`. Sync preserves that file and regenerates the base query, manifest and sample from their sources.
 
-To try the checkout in Red, run `red plugin install --path packs/elm`. The installation points to this directory. If you trust this build, run `red language trust elm`, then `red packs/elm/example/Greeting.elm`. Check that `:syntax` shows the Elm highlighter. To undo the test, run `red language untrust elm` and `red plugin remove elm-language` before deleting the checkout.
+If you trust the native build, run `red plugin install --path packs/elm --trust-native-grammars`, then `red packs/elm/example/Greeting.elm`. The installation points to this directory. Check that `:syntax` shows the Elm highlighter. To undo the test, run `red language untrust elm` and `red plugin remove elm-language` before deleting the checkout.
 
 ## Adapt the example
 
@@ -143,6 +143,97 @@ Verify representative configuration files in Red after installing the local
 pack, including filename detection, nested formats, edits and undo, comments,
 and opening an unrelated `.conf` file. Record the runtime result separately from
 source validation and grammar-query checks.
+
+## Optional tool installation
+
+The plugin manifest defines what Red starts. The separate `red-tools.toml`
+defines how a user can obtain the tool. Both belong to the same package
+version. Keep install metadata out of `red-plugin.toml` and the v1 catalog so
+older Red versions can still install the pack.
+
+1. Add `install = "NAME"` under each `[lsp]` or `[formatter]` in the language
+   overlay. Choose an entry in [arborium/tools.toml](arborium/tools.toml)
+   that provides the configured executable. Syntax-only packs omit both roles.
+2. For npm, pin a stable version and the package tarball's SHA-512 integrity
+   from the npm registry. Confirm the package's exported commands. Include a
+   separate pin for each Prettier `--plugin=NAME` argument. Review the runtime
+   and peer dependencies. Test without lifecycle scripts in a clean project.
+   The top-level `version` is the recommended pin. To offer an additional
+   tested version of that tool, add its `version` and `integrity` in the
+   pin's optional `releases` array. Test every version with the same plugins.
+   A newer registry version alone does not authorize a download.
+   Run `python3 scripts/check_tool_pins.py` to verify the published tarballs,
+   package identities and exported commands. This check needs registry access
+   and npm. It does not install or execute the downloaded tools.
+3. Use a manual entry for a tool that depends on a system SDK or lacks a
+   tested installer. Include setup instructions, any required component and
+   an upstream repository when its release tags identify the tool. For
+   example, the two PowerShell roles use different modules.
+4. Bump the version of each affected package and run `python3 scripts/arborium.py sync`.
+   Check all affected packs if you change a shared pin. Run source validation
+   and the tests under Required files above. In an isolated profile, check
+   `red language tools <id>`, try selecting an existing executable and test
+   any offered installation. Verify an LSP response or actual formatted output.
+
+Keep instructions as display text. The editor must never run a shell command
+from this metadata. Changing the download source or version requires a new
+pack release. The archive includes `red-tools.toml` alongside the manifest
+and queries.
+
+### Alternative servers and prerequisites
+
+Use schema v1 for a single server and formatter. To offer a choice, add
+`default_profile = "standard"` to the overlay's existing `[language]` table.
+Declare named profiles and tools at the top level of that same overlay.
+The generator then writes schema v2 in `red-tools.toml`. The manifest and
+catalog retain their existing format and default commands.
+
+This example shows the structure for a pack that already declares an LSP.
+Replace the example commands and pin names with reviewed entries from
+`arborium/tools.toml`.
+
+```toml
+[profiles.standard]
+primary = "server"
+
+[profiles.alternative]
+primary = "second"
+companions = ["lint"]
+
+[tools.second]
+command = "second-server"
+args = ["--stdio"]
+install = "second-server"
+requires = ["sdk"]
+
+[tools.lint]
+command = "lint-server"
+install = "lint-server"
+requires = ["sdk"]
+
+[tools.sdk]
+command = "sample-sdk"
+install = "sample-sdk"
+```
+
+- The default primary inherits the overlay's `[lsp]` command, arguments
+  and installation pin. To add dependencies, put `requires` or `optional`
+  under `[tools.server]`. Leave its command and pin in `[lsp]`.
+- Omit `formatter` to manage formatting independently. If the default
+  profile specifies a formatter ID, it inherits `[formatter]` in the same
+  way. Another profile can reuse that ID or select a different tool.
+- `requires` names prerequisites. `optional` names extra tools.
+  `companions` names optional servers in priority order. Red includes
+  transitive requirements and shares each tool ID within the selected group.
+- For a rustup dependency, use `method = "rustup-component"`,
+  `component = "rust-src"` or `"rust-analyzer"`, and
+  `scope = "project-toolchain"`. Other entries use reviewed npm or manual pins.
+- The generator rejects unknown IDs, cycles, conflicting commands and unused
+  declarations. `off` and `custom` are reserved profile names.
+
+Run the sync, validation and isolated checks above. Try each profile in two
+projects, including with optional servers disabled. Confirm that older Red
+versions still launch the manifest's default server and formatter.
 
 ## Releasing one pack
 

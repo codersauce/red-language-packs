@@ -1,7 +1,7 @@
 [package]
 id = "zig-language"
 name = "Zig language support"
-version = "0.1.0"
+version = "0.2.0"
 red_api = "^0.12.0"
 description = "Zig syntax highlighting, ZLS integration, and zig fmt formatting"
 license = "MIT"
@@ -54,6 +54,7 @@ reason = "Use the maintained MIT Zig grammar directly and bind the reviewed sour
 copyright = ["Copyright (c) 2024 Amaan Qureshi <amaanq12@gmail.com>"]
 
 [lsp]
+install = "zls"
 command = "zls"
 root_markers = ["build.zig.zon", "build.zig", ".git"]
 purpose = "Zig completion, hover, navigation, diagnostics, symbols, formatting, and inlay hints"
@@ -62,6 +63,7 @@ documentation = "https://github.com/zigtools/zls"
 setup = "Install a ZLS release compatible with your Zig toolchain and ensure `zls` is available on `PATH`."
 
 [formatter]
+install = "zig"
 name = "zig fmt"
 command = "zig"
 args = ["fmt", "--stdin"]

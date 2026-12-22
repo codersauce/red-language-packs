@@ -1,0 +1,18 @@
+schema_version = 1
+
+[languages.svelte.lsp]
+method = "npm"
+version_scheme = "semver"
+package = "svelte-language-server"
+version = "0.19.0"
+integrity = "sha512-Jdb9hXrAYEAwG6Kgy7cCm9ARu/IdTfPXCOg6kT9nGEvKqsBpNWZTpS7x2t3KNF8rZIsUnpcL+xdFgxr8cLXMPQ=="
+instructions = "Use Node.js and npm. Check the server's Svelte and TypeScript peer dependencies against your project."
+
+[languages.svelte.formatter]
+method = "npm"
+version_scheme = "semver"
+package = "prettier"
+version = "3.10.3"
+integrity = "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="
+plugins = [{ package = "prettier-plugin-svelte", version = "4.2.0", integrity = "sha512-VgUFSR6+7/KLloVSIgKMwY/9OFxaixY/xsOBUCP95ZKaxSa6JBtLKzq6L1L/Tw6Jc1C7K+op7D1Yu5qD+YdPHA==" }]
+instructions = "Use Node.js and npm. In a project installation, include any required plugins in the same project as Prettier."

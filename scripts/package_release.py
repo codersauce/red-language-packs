@@ -73,6 +73,8 @@ def main() -> int:
         Path("LICENSE"),
         Path("THIRD_PARTY_NOTICES.md"),
     }
+    if (pack / "red-tools.toml").is_file():
+        files.add(Path("red-tools.toml"))
     overlay_path = repo / "arborium" / "languages" / f"{slug}.toml"
     if overlay_path.is_file():
         for overlay in grammar_overlays(load_overlay(overlay_path)):

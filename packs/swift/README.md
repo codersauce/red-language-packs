@@ -9,8 +9,9 @@ completion, go-to-definition, diagnostics, symbols, and inlay hints.
 ## Requirements
 
 - Red with external language-package support
-- Xcode or another Swift toolchain that provides `sourcekit-lsp` and `swift format`
-- Git, a C compiler, and the [Tree-sitter CLI](https://github.com/tree-sitter/tree-sitter)
+- Xcode or another Swift toolchain for optional `sourcekit-lsp` and `swift format`
+- Git, a C compiler and the [Tree-sitter CLI](https://github.com/tree-sitter/tree-sitter)
+  only if you plan to build the grammar from source
 
 Install the pinned Tree-sitter CLI with:
 
@@ -23,20 +24,15 @@ Red launches `swift format` with the document on standard input when you press
 
 ## Install
 
-Install the current verified release from Red's language-pack catalog:
-
-```shell
-red plugin install --catalog swift-language
-```
-
-This installs the pack without approving its native Tree-sitter grammar. After
-reviewing the provenance below, approve the exact catalog-verified grammar
-bytes either during install or separately:
+The grammar runs native code in Red. If you trust this release, install
+and approve it in one step.
 
 ```shell
 red plugin install --catalog swift-language --trust-native-grammars
-red language trust swift
 ```
+
+On Red builds with language tools, `red language tools swift` shows setup
+options from [red-tools.toml](red-tools.toml). Older builds use tools on `PATH`.
 
 For pack development, build the pinned Swift grammar and install this checkout
 as a custom local package:
@@ -48,14 +44,8 @@ sh packs/swift/build-grammar.sh
 red plugin install --path packs/swift --trust-native-grammars
 ```
 
-The trust flag approves this exact locally built parser. Rebuilding or changing
-the parser requires approving the new digest. To install first and approve the
-parser separately:
-
-```shell
-red plugin install --path packs/swift
-red language trust swift
-```
+The flag approves this exact parser. Review and approve a new build after
+replacing it.
 
 If Red is already running, apply the updated language definitions with:
 

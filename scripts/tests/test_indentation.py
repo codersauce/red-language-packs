@@ -71,6 +71,9 @@ class IndentationTests(unittest.TestCase):
             self.assertEqual(package_release.main(), 0)
         with tarfile.open(next(output.glob("*.tar.gz"))) as archive:
             self.assertIn("queries/indents.scm", archive.getnames())
+            self.assertEqual(
+                archive.extractfile("red-tools.toml").read(), (self.pack / "red-tools.toml").read_bytes()
+            )
 
 
 if __name__ == "__main__":

@@ -18,6 +18,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator
 
+from tool_metadata import render_tools
+
 
 ROOT = Path(__file__).resolve().parent.parent
 REVISION = re.compile(r"^[0-9a-f]{40}$")
@@ -593,15 +595,14 @@ def render_readme(overlay: dict, definition: Definition) -> str:
         )
     else:
         lsp_description = (
-            f"The optional `{lsp['command']}` language server is discovered on `PATH`; syntax "
-            "highlighting works without it.\n\n"
+            f"Syntax highlighting works without the optional `{lsp['command']}` language server.\n\n"
         )
     formatter_description = ""
     if formatter:
         formatter_description = (
             f"The optional [{formatter['name']}]({formatter['documentation']}) formatter is launched "
             f"through `{formatter['command']}` and receives the document on standard input. "
-            f"{formatter['setup']} Formatting is available through `Space f`; enable "
+            f"{formatter['setup']} Use `Space f` to format or enable "
             "`formatting.on_save` to run it before writes.\n\n"
         )
     injections, _, _ = injection_details(definition)
@@ -613,18 +614,23 @@ def render_readme(overlay: dict, definition: Definition) -> str:
             f"This grammar can highlight {names} when those languages are available in Red. "
             "Installing this pack never implicitly installs or approves another native grammar.\n"
         )
+    tools = (
+        f"On Red builds with language tools, `red language tools {identifier}` shows setup options "
+        "from [red-tools.toml](red-tools.toml). Older builds can use tools on `PATH`.\n\n"
+        if lsp or formatter else ""
+    )
     return (
         f"# {definition.name} for Red\n\n"
         f"{package['description']}.\n\n"
         "## Install\n\n"
+        "The grammar runs native code in Red. If you trust the release, install and approve it in one step.\n\n"
         "```shell\n"
-        f"red plugin install --catalog {package['id']}\n"
-        f"red language trust {identifier}\n"
+        f"red plugin install --catalog {package['id']} --trust-native-grammars\n"
         "```\n\n"
-        "Native grammar approval is explicit and tied to the exact installed grammar digest. "
+        f"{tools}"
         f"{lsp_description}"
         f"{formatter_description}"
-        "For local development:\n\n"
+        "To try a local build you trust, run these commands from the repository root.\n\n"
         "```shell\n"
         f"python3 scripts/build_grammar.py {identifier}\n"
         f"red plugin install --path packs/{identifier} --trust-native-grammars\n"
@@ -644,7 +650,6 @@ def render_standalone_readme(overlay: dict) -> str:
     package = overlay["package"]
     grammars = grammar_overlays(overlay)
     identifier = overlay["language"]["id"]
-    trust = "\n".join(f"red language trust {item['language']['id']}" for item in grammars)
     filenames = ", ".join(f"`{name}`" for name in overlay["language"].get("filenames", []))
     provenance = "\n".join(
         f"- `{item['language']['id']}`: <{item['source']['repository']}>, "
@@ -657,7 +662,7 @@ def render_standalone_readme(overlay: dict) -> str:
         companion_text = (
             "\n## Embedded languages\n\n"
             f"This package includes {companions} for embedded syntax. Each grammar has its "
-            "own digest and trust decision. Companion grammars with empty filename and "
+            "own digest. Companion grammars with empty filename and "
             "extension lists do not claim files automatically; they remain selectable in "
             "Red's language picker.\n"
         )
@@ -672,8 +677,11 @@ def render_standalone_readme(overlay: dict) -> str:
         f"{package['description']}.\n\n"
         f"Recognizes the exact filenames {filenames} in any directory. "
         "Other config files keep their existing language detection.\n\n"
-        "## Install\n\n```shell\n"
-        f"red plugin install --catalog {package['id']}\n{trust}\n```\n\n"
+        "## Install\n\n"
+        "Once published in the catalog, you can install and approve all native grammars "
+        "in this package together. Use this option only for a build you trust.\n\n"
+        "```shell\n"
+        f"red plugin install --catalog {package['id']} --trust-native-grammars\n```\n\n"
         "Native grammar approval is tied to each installed grammar's exact digest. "
         f"{tool_text}\n"
         "For local development, with Tree-sitter CLI 0.25.10 on PATH or in `TREE_SITTER`:\n\n"
@@ -952,6 +960,7 @@ def synchronize(source: Path, settings: dict, selected: list[str], check: bool) 
         identifier = overlay["language"]["id"]
         if is_standalone(overlay):
             synchronize_standalone(overlay, settings, check)
+            sync_tools(overlay, check)
             updated.append(identifier)
             continue
         definition = all_definitions.get(identifier)
@@ -989,8 +998,21 @@ def synchronize(source: Path, settings: dict, selected: list[str], check: bool) 
             )
         check_or_write(pack / "red-plugin.toml", render_manifest(overlay, definition.injections.is_file()), check)
         check_or_write(pack / "catalog.toml", render_catalog(overlay), check)
+        sync_tools(overlay, check)
         updated.append(identifier)
     return updated
+
+
+def sync_tools(overlay: dict, check: bool) -> None:
+    pack = ROOT / "packs" / overlay["language"]["id"]
+    path = pack_file(pack, "red-tools.toml")
+    contents = render_tools(grammar_overlays(overlay))
+    if path.is_symlink():
+        raise ValueError(f"refusing to generate a symlink: {path}")
+    if contents is not None:
+        check_or_write(path, contents, check)
+    elif path.exists():
+        raise ValueError(f"remove {path} from the syntax-only package")
 
 
 def main() -> int:

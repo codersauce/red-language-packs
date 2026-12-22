@@ -1,0 +1,17 @@
+schema_version = 1
+
+[languages.vue.lsp]
+method = "npm"
+version_scheme = "semver"
+package = "@vue/language-server"
+version = "3.4.1"
+integrity = "sha512-BLc5FrNs5DIumMQ1ZGu0GVTQrXDV44jAQhbLmJjgsDFU5tbBhezlAwkrzf7M+blZbNIMXwCUNxJk/3CMYpkKyQ=="
+instructions = "Use Node.js and npm with a compatible project version of TypeScript. See https://github.com/vuejs/language-tools."
+
+[languages.vue.formatter]
+method = "npm"
+version_scheme = "semver"
+package = "prettier"
+version = "3.10.3"
+integrity = "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="
+instructions = "Use Node.js and npm. In a project installation, include any required plugins in the same project as Prettier."

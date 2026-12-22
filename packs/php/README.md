@@ -4,16 +4,19 @@ PHP syntax highlighting, Composer project detection, and Intelephense integratio
 
 ## Install
 
+The grammar runs native code in Red. If you trust the release, install and approve it in one step.
+
 ```shell
-red plugin install --catalog php-language
-red language trust php
+red plugin install --catalog php-language --trust-native-grammars
 ```
 
-Native grammar approval is explicit and tied to the exact installed grammar digest. The optional `intelephense` language server is discovered on `PATH`; syntax highlighting works without it.
+On Red builds with language tools, `red language tools php` shows setup options from [red-tools.toml](red-tools.toml). Older builds can use tools on `PATH`.
 
-The optional [Prettier PHP](https://github.com/prettier/plugin-php) formatter is launched through `prettier` and receives the document on standard input. Install Prettier and `@prettier/plugin-php` in the project or globally. Formatting is available through `Space f`; enable `formatting.on_save` to run it before writes.
+Syntax highlighting works without the optional `intelephense` language server.
 
-For local development:
+The optional [Prettier PHP](https://github.com/prettier/plugin-php) formatter is launched through `prettier` and receives the document on standard input. Install Prettier and `@prettier/plugin-php` in the project or globally. Use `Space f` to format or enable `formatting.on_save` to run it before writes.
+
+To try a local build you trust, run these commands from the repository root.
 
 ```shell
 python3 scripts/build_grammar.py php

@@ -9,38 +9,34 @@ completion, go-to-definition, diagnostics, symbols, formatting, and inlay hints.
 ## Requirements
 
 - Red with external language-package support.
-- Git, a C compiler, and the [Tree-sitter CLI](https://github.com/tree-sitter/tree-sitter).
-- A Go toolchain for `gofmt`, plus gopls for language-server features; syntax
-  highlighting works without either.
+- A Go toolchain for `gofmt`, plus gopls for language-server features.
+  Syntax highlighting works without either.
+- Git, a C compiler and the [Tree-sitter CLI](https://github.com/tree-sitter/tree-sitter)
+  only if you plan to build the grammar from source.
 
-On macOS:
+Install the pinned CLI for a source build.
 
 ~~~shell
 cargo install tree-sitter-cli --version 0.25.10 --locked
-go install golang.org/x/tools/gopls@latest
 ~~~
 
-Make sure the installed gopls executable is available on your PATH.
+Choose a [gopls version](https://go.dev/gopls/) compatible with your Go
+version and add the installed gopls executable to your PATH.
 
 Red launches `gofmt` with the document on standard input when you press
 `Space f`. Enable `formatting.on_save` to format immediately before writes.
 
 ## Install
 
-Install the current verified release from Red's language-pack catalog:
-
-~~~shell
-red plugin install --catalog go-language
-~~~
-
-This installs the pack without approving its native Tree-sitter grammar. After
-reviewing the provenance below, approve the exact catalog-verified grammar
-bytes either during install or separately:
+The grammar runs native code in Red. If you trust this release, install
+and approve it in one step.
 
 ~~~shell
 red plugin install --catalog go-language --trust-native-grammars
-red language trust go
 ~~~
+
+On Red builds with language tools, `red language tools go` shows setup
+options from [red-tools.toml](red-tools.toml). Older builds use tools on `PATH`.
 
 For pack development, build the pinned Go grammar and install this checkout as
 a custom local package:
@@ -52,13 +48,8 @@ sh packs/go/build-grammar.sh
 red plugin install --path packs/go --trust-native-grammars
 ~~~
 
-The trust flag approves this exact locally built parser. Rebuilding or changing
-the parser requires approving the new digest. To approve it separately:
-
-~~~shell
-red plugin install --path packs/go
-red language trust go
-~~~
+The flag approves this exact parser. Review and approve a new build after
+replacing it.
 
 If Red is already running, reload its language definitions:
 

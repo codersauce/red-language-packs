@@ -1,0 +1,11 @@
+schema_version = 1
+
+[languages.sql.lsp]
+method = "manual"
+upstream = { github = "sqls-server/sqls" }
+instructions = "Install sqls for your platform and configure database connections separately. See https://github.com/sqls-server/sqls."
+
+[languages.sql.formatter]
+method = "manual"
+upstream = { github = "sqlfluff/sqlfluff" }
+instructions = "Install SQLFluff in a project virtual environment and configure the SQL dialect. See https://docs.sqlfluff.com/en/stable/gettingstarted.html."

@@ -1,0 +1,9 @@
+schema_version = 1
+
+[languages.go.lsp]
+method = "manual"
+instructions = "Choose a gopls release compatible with the Go version in your project. Install it using the Go toolchain and add the resulting bin directory to PATH. See https://go.dev/gopls/."
+
+[languages.go.formatter]
+method = "manual"
+instructions = "Install a Go SDK matching the project. Its bin directory provides gofmt. See https://go.dev/dl/."

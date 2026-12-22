@@ -1,0 +1,14 @@
+schema_version = 1
+
+[languages.dockerfile.lsp]
+method = "npm"
+version_scheme = "semver"
+package = "dockerfile-language-server-nodejs"
+version = "0.15.0"
+integrity = "sha512-iS3GUUAn1bC3sDdLyg6CUnIaVQfViJBh+FhWBPftK6kJkhUMxFG2sr25OqMVaZgRsVuJEoNpflgJN3FCbkA01A=="
+instructions = "Use Node.js and npm with dockerfile-language-server-nodejs. Its executable is docker-langserver."
+
+[languages.dockerfile.formatter]
+method = "manual"
+upstream = { github = "reteps/dockerfmt" }
+instructions = "Install dockerfmt for your platform using https://github.com/reteps/dockerfmt. Check that dockerfmt can read a Dockerfile from standard input."

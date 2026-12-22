@@ -1,7 +1,7 @@
 [package]
 id = "c-sharp-language"
 name = "C# language support"
-version = "0.3.0"
+version = "0.4.0"
 red_api = "^0.12.0"
 description = "C# syntax highlighting, .NET project detection, and C# language server integration"
 license = "MIT"
@@ -23,11 +23,13 @@ minimum_capture_scopes = ["function", "keyword", "string", "type", "type.builtin
 copyright = ["Copyright (c) 2014-2023 Max Brunsfeld, Damien Guard, Amaan Qureshi, and contributors."]
 
 [lsp]
+install = "csharp-ls"
 command = "csharp-ls"
 root_markers = ["global.json", "Directory.Build.props", ".git"]
 purpose = "Hover, completion, navigation, diagnostics, and symbols for .NET projects"
 
 [formatter]
+install = "csharpier"
 name = "CSharpier"
 command = "dotnet"
 args = ["csharpier", "format", "--stdin-path", "{file}"]

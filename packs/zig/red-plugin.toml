@@ -3,7 +3,7 @@ schema_version = 1
 [plugin]
 id = "zig-language"
 name = "Zig language support"
-version = "0.1.0"
+version = "0.2.0"
 red_api = "^0.12.0"
 description = "Zig syntax highlighting, ZLS integration, and zig fmt formatting"
 repository = "https://github.com/codersauce/red-language-packs"

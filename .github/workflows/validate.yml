@@ -24,6 +24,8 @@ jobs:
           PYTHONPATH: scripts
       - run: python scripts/arborium.py inventory --check
       - run: python scripts/arborium.py sync --check
+      - name: Verify pinned npm archives and command names without installation
+        run: python scripts/check_tool_pins.py
       - id: packs
         run: echo "packs=$(python scripts/arborium.py list --json)" >> "$GITHUB_OUTPUT"
 

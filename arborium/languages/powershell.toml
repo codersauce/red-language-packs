@@ -1,7 +1,7 @@
 [package]
 id = "powershell-language"
 name = "PowerShell language support"
-version = "0.3.0"
+version = "0.4.0"
 red_api = "^0.12.0"
 description = "PowerShell syntax highlighting, module detection, and PowerShell Editor Services integration"
 license = "MIT"
@@ -22,6 +22,7 @@ minimum_capture_scopes = ["comment", "function", "keyword", "string", "type", "v
 copyright = ["Copyright (c) 2023 Airbus CERT"]
 
 [lsp]
+install = "powershell-editor-services"
 command = "pwsh"
 args = [
     "-NoLogo",
@@ -36,6 +37,7 @@ documentation = "https://github.com/PowerShell/PowerShellEditorServices#usage"
 setup = "Install its released module on PowerShell's module path before opening a project."
 
 [formatter]
+install = "psscriptanalyzer"
 name = "PSScriptAnalyzer"
 command = "pwsh"
 args = ["-NoLogo", "-NoProfile", "-Command", "Import-Module PSScriptAnalyzer; Invoke-Formatter -ScriptDefinition ([Console]::In.ReadToEnd())"]

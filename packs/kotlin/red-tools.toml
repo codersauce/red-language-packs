@@ -1,0 +1,11 @@
+schema_version = 1
+
+[languages.kotlin.lsp]
+method = "manual"
+upstream = { github = "fwcd/kotlin-language-server" }
+instructions = "Install a compatible JDK and the kotlin-language-server launcher. See https://github.com/fwcd/kotlin-language-server."
+
+[languages.kotlin.formatter]
+method = "manual"
+upstream = { github = "ktlint/ktlint" }
+instructions = "Install ktlint with the Java runtime required by your release. See https://github.com/ktlint/ktlint."

@@ -4,16 +4,19 @@ C# syntax highlighting, .NET project detection, and C# language server integrati
 
 ## Install
 
+The grammar runs native code in Red. If you trust the release, install and approve it in one step.
+
 ```shell
-red plugin install --catalog c-sharp-language
-red language trust c-sharp
+red plugin install --catalog c-sharp-language --trust-native-grammars
 ```
 
-Native grammar approval is explicit and tied to the exact installed grammar digest. The optional `csharp-ls` language server is discovered on `PATH`; syntax highlighting works without it.
+On Red builds with language tools, `red language tools c-sharp` shows setup options from [red-tools.toml](red-tools.toml). Older builds can use tools on `PATH`.
 
-The optional [CSharpier](https://csharpier.com/docs/CLI) formatter is launched through `dotnet` and receives the document on standard input. Install CSharpier as a global or local .NET tool so `dotnet csharpier` is available. Formatting is available through `Space f`; enable `formatting.on_save` to run it before writes.
+Syntax highlighting works without the optional `csharp-ls` language server.
 
-For local development:
+The optional [CSharpier](https://csharpier.com/docs/CLI) formatter is launched through `dotnet` and receives the document on standard input. Install CSharpier as a global or local .NET tool so `dotnet csharpier` is available. Use `Space f` to format or enable `formatting.on_save` to run it before writes.
+
+To try a local build you trust, run these commands from the repository root.
 
 ```shell
 python3 scripts/build_grammar.py c-sharp
