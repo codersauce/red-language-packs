@@ -1,0 +1,79 @@
+[package]
+id = "kujo-language"
+name = "Kujo language support"
+version = "0.1.0"
+red_api = "^0.12.0"
+description = "Kujo syntax highlighting, line comments and four-space indentation"
+license = "MIT"
+catalog_tier = "curated"
+
+[documentation]
+notes = '''## Try the example
+
+Open `example/greeting.kujo` and check `:syntax` for the Kujo highlighter.
+With Red's default theme, the function name `greet` is blue at both the
+definition and the call, the parameter `name` is italic, and `true` and
+`2` are gold. Open a line inside the loop to try automatic indentation.
+Use `//` for line comments.
+
+Editing does not require the Kujo runtime. If you have Kujo installed,
+run `kujo run packs/kujo/example/greeting.kujo` from the repository root
+to print two greetings.
+'''
+
+[language]
+id = "kujo"
+name = "Kujo"
+extensions = ["kujo"]
+comment = "// %s"
+indent_width = 4
+symbol = "tree_sitter_kujo"
+highlight_overlay = "queries/highlights.scm"
+indent_queries = ["queries/indents.scm"]
+minimum_capture_scopes = [
+    "comment", "keyword", "string", "function", "function.call", "variable",
+    "variable.parameter", "constant.builtin.number", "constant.builtin.boolean",
+]
+
+[source]
+kind = "standalone"
+repository = "https://github.com/kujolang/tree-sitter-kujo"
+revision = "e06f0d6defaa111d90d342020efe2837cc6e3da3"
+archive_sha256 = "ccb95b2464ee17943224e4bf7df427b09eaaadf29269a9ee95ab2d2c439f21e8"
+license = "MIT"
+has_scanner = false
+reason = "The pinned Arborium inventory has no Kujo entry. Use the Kujo project's Tree-sitter grammar."
+
+[provenance]
+copyright = ["Copyright (c) 2026 Kujolang <contact@kujolang.ai>"]
+
+[validation]
+sample = "example/greeting.kujo"
+reject_parse_errors = true
+source = '''// Greet each editor.
+func greet(name) {
+    return "Hello, " + name
+}
+
+let enabled := true
+let editors := ["Red", "Revide"]
+mut index := 0
+while enabled && index < 2 {
+    print(greet(editors[index]))
+    index += 1
+}
+'''
+required_captures = [
+    "comment", "keyword", "string", "function", "function.call", "variable",
+    "variable.parameter", "constant.builtin.number", "constant.builtin.boolean",
+]
+capture_assertions = [
+    { capture = "function", text = "greet" },
+    { capture = "function.call", text = "greet" },
+    { capture = "variable.parameter", text = "name" },
+    { capture = "constant.builtin.number", text = "2" },
+    { capture = "constant.builtin.boolean", text = "true" },
+    { capture = "variable", text = "enabled" },
+    { capture = "variable", text = "greet", must_exist = false },
+    { capture = "variable", text = "name", row = 1, column = 11, must_exist = false },
+]

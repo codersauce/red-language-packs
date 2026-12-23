@@ -147,6 +147,24 @@ class ArboriumImportTests(unittest.TestCase):
         self.assertTrue(build_grammar.UNSAFE_SWIFT_ALLOCATION.search("calloc(0, sizeof(state))"))
         self.assertFalse(build_grammar.UNSAFE_SWIFT_ALLOCATION.search("calloc(1, sizeof(state))"))
 
+    def test_kujo_uses_default_theme_scopes_without_external_tools(self) -> None:
+        pack = arborium.ROOT / "packs" / "kujo"
+        manifest = tomllib.loads((pack / "red-plugin.toml").read_text())
+        language = manifest["languages"]["kujo"]
+        self.assertNotIn("lsp", language)
+        self.assertNotIn("formatter", language)
+        self.assertFalse((pack / "red-tools.toml").exists())
+        self.assertEqual(language["grammar"]["highlights"], ["queries/highlights.scm"])
+
+        # Red maps literal colors through constant.builtin and its dotted children.
+        query = (pack / "queries" / "highlights.scm").read_text(encoding="utf-8")
+        scopes = set(arborium.CAPTURE.findall(query))
+        for scope in (
+            "constant.builtin.number", "constant.builtin.boolean",
+            "variable.parameter", "function", "function.call",
+        ):
+            self.assertIn(scope, scopes)
+
     def test_go_overlay_preserves_user_visible_highlight_scopes(self) -> None:
         overlay = arborium.load_overlay(arborium.ROOT / "arborium" / "languages" / "go.toml")
         query = (arborium.ROOT / "packs" / "go" / overlay["language"]["highlight_overlay"]).read_text()
@@ -195,6 +213,7 @@ class ArboriumImportTests(unittest.TestCase):
                 "java",
                 "json",
                 "kotlin",
+                "kujo",
                 "php",
                 "powershell",
                 "sql",
@@ -218,7 +237,7 @@ class ArboriumImportTests(unittest.TestCase):
             if "lsp" in overlay:
                 self.assertTrue(overlay["lsp"]["command"])
             else:
-                self.assertEqual(identifier, "tmux")
+                self.assertIn(identifier, {"kujo", "tmux"})
 
     def test_every_declared_formatter_matches_reviewed_metadata(self) -> None:
         for identifier in arborium.reviewed_languages():
@@ -232,7 +251,7 @@ class ArboriumImportTests(unittest.TestCase):
                     (arborium.ROOT / "packs" / identifier / "red-plugin.toml").read_text()
                 )
                 if "formatter" not in overlay:
-                    self.assertIn(identifier, {"blood", "tmux"})
+                    self.assertIn(identifier, {"blood", "kujo", "tmux"})
                     self.assertNotIn("formatter", manifest["languages"][identifier])
                     continue
                 self.assertTrue(overlay["formatter"]["name"])

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "nested block",
+    "language": "kujo",
+    "source": "func greet(name) {\n    if name {\n\n    }\n}",
+    "line": 2,
+    "expected": 8,
+    "width": 4
+  },
+  {
+    "name": "array closer",
+    "language": "kujo",
+    "source": "func items() {\n    return [\n        1\n]\n}",
+    "line": 3,
+    "expected": 4,
+    "width": 4
+  },
+  {
+    "name": "ignore delimiters in strings and comments",
+    "language": "kujo",
+    "source": "func greet() {\n    print(\"{\") // [\n\n}",
+    "line": 2,
+    "expected": 4,
+    "width": 4
+  },
+  {
+    "name": "array element",
+    "language": "kujo",
+    "source": "let editors := [\n\n]",
+    "line": 1,
+    "expected": 4,
+    "width": 4
+  },
+  {
+    "name": "line comment after opening brace",
+    "language": "kujo",
+    "source": "if enabled { # }\n\n}",
+    "line": 1,
+    "expected": 4,
+    "width": 4
+  }
+]
