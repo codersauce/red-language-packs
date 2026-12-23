@@ -27,6 +27,7 @@ To work with Codex, open this checkout and try the [add-red-language skill](.age
 - `packs/java` — Java highlighting and JDTLS integration.
 - `packs/json` — JSON and JSONC highlighting and JSON language server integration.
 - `packs/kotlin` — Kotlin highlighting and Kotlin language server integration.
+- [`packs/kujo`](packs/kujo) — Kujo highlighting, line comments and four-space indentation.
 - `packs/php` — PHP highlighting and Intelephense integration.
 - `packs/powershell` — PowerShell highlighting and PowerShell Editor Services integration.
 - `packs/sql` — SQL highlighting and SQL language server integration.
@@ -121,6 +122,7 @@ including any additional modules and subcommands.
 | Dockerfile | npm | Manual |
 | C, C++, C#, Go, Java, Kotlin, PowerShell, SQL, Swift, Zig | Manual | Manual |
 | Blood | Manual (`blood lsp`) | None |
+| Kujo | None | None |
 | tmux, including tmuxf | None | None |
 
 Red 0.16.3 ignores this file and can still use the tools on your `PATH`.

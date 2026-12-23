@@ -1,0 +1,12 @@
+// Greet each editor.
+func greet(name) {
+    return "Hello, " + name
+}
+
+let enabled := true
+let editors := ["Red", "Revide"]
+mut index := 0
+while enabled && index < 2 {
+    print(greet(editors[index]))
+    index += 1
+}

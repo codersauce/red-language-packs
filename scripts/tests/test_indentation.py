@@ -32,6 +32,13 @@ class IndentationTests(unittest.TestCase):
                 else:
                     self.assertTrue(manifest["languages"][name]["grammar"]["indents"])
 
+    def test_kujo_declares_four_space_indentation_and_host_api(self):
+        manifest = validate_pack.validate(arborium.ROOT / "packs" / "kujo")
+        language = manifest["languages"]["kujo"]
+        self.assertEqual(manifest["plugin"]["red_api"], "^0.12.0")
+        self.assertEqual(language["indent_width"], 4)
+        self.assertEqual(language["grammar"]["indents"], ["queries/indents.scm"])
+
     def test_unknown_capture_and_escaping_path_are_rejected(self):
         query = self.pack / "queries" / "indents.scm"
         query.write_text('"{" @indent.unknown\n')
