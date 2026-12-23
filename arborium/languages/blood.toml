@@ -1,0 +1,115 @@
+[package]
+id = "blood-language"
+name = "Blood language support"
+version = "0.1.0"
+red_api = "^0.12.0"
+description = "Blood syntax highlighting, four-space indentation and optional language server support"
+license = "MIT"
+catalog_tier = "official"
+
+[documentation]
+notes = '''## Working with Blood
+
+The pack recognizes source files and the `package.blood` and `workspace.blood`
+manifests. Use `//` for line comments. Highlighting and indentation work
+without the compiler.
+
+For hover, go-to-definition and diagnostics, install the
+[Blood toolchain](https://blood-lang.org/) and put `blood` on your PATH before
+starting Red. Red launches `blood lsp` in the project. The pack does not
+configure a separate formatter.
+
+To try the example with Blood 0.0.19, run these commands from the repository root.
+
+```shell
+cd packs/blood/example
+blood check
+blood test
+blood run
+```
+
+The program prints `Good morning, Red!`. Open `main.blood` and try jumping
+from the call to `greeting_for(9)` to its definition.
+'''
+
+[language]
+id = "blood"
+name = "Blood"
+extensions = ["blood"]
+comment = "// %s"
+indent_width = 4
+symbol = "tree_sitter_blood"
+highlight_overlay = "queries/highlights.scm"
+indent_queries = ["queries/indents.scm"]
+minimum_capture_scopes = [
+  "comment", "comment.documentation", "keyword.function", "keyword.conditional",
+  "namespace", "type", "type.builtin", "function", "function.call", "property",
+  "variable.parameter", "string", "string.escape", "constructor", "operator",
+]
+
+[source]
+kind = "standalone"
+repository = "https://github.com/anomalyco/tree-sitter-blood"
+revision = "53868306130cb4039580b2d12bf9d57684f93ab8"
+archive_sha256 = "6b87f10fb14913ffa7ce0edc35b77444bf665a8f2635b11a9b4f91e182f51faa"
+license = "MIT"
+has_scanner = true
+reason = "The pinned Arborium inventory has no Blood grammar. Use Anomaly's grammar and external scanner for strings and newline-sensitive expressions."
+
+[provenance]
+copyright = ["Copyright (c) 2026 Anomaly"]
+
+[lsp]
+install = "blood"
+command = "blood"
+args = ["lsp"]
+root_markers = ["workspace.blood", "package.blood"]
+purpose = "Hover, go-to-definition and diagnostics"
+
+[validation]
+sample = "example/main.blood"
+reject_parse_errors = true
+required_captures = [
+  "comment.documentation", "keyword", "keyword.function", "keyword.conditional",
+  "function", "function.call", "namespace", "variable.parameter", "type.builtin",
+  "string", "string.escape", "number", "operator",
+]
+source = '''
+namespace greeting
+
+/// Choose a greeting for the current hour.
+fn greeting_for(hour: i64) -> str {
+    if hour < 12 {
+        "Good morning"
+    } else {
+        "Hello"
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let message = greeting_for(9)
+    std.sys.Stdio.write_out("$message, Red!\n")?
+}
+
+test "noon" {
+    assert greeting_for(12) == "Hello"
+}
+'''
+capture_assertions = [
+  { capture = "namespace", text = "greeting" },
+  { capture = "function", text = "greeting_for" },
+  { capture = "variable.parameter", text = "hour" },
+  { capture = "type.builtin", text = "i64" },
+  { capture = "keyword.conditional", text = "if" },
+  { capture = "keyword", text = "needs" },
+  { capture = "keyword", text = "fails" },
+  { capture = "type", text = "Stdio" },
+  { capture = "type", text = "IoError" },
+  { capture = "variable", text = "message" },
+  { capture = "function.call", text = "greeting_for" },
+  { capture = "function.call", text = "write_out" },
+  { capture = "function.call", text = "std", must_exist = false },
+  { capture = "variable", text = "$message" },
+  { capture = "string.escape", text = '\n' },
+  { capture = "operator", text = "?" },
+]

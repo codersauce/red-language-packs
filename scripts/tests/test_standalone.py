@@ -230,6 +230,22 @@ class StandaloneSourceTests(unittest.TestCase):
                 finally:
                     path.write_text(contents)
 
+    def test_blood_uses_the_compiler_server_for_blood_files(self) -> None:
+        overlay = arborium.load_overlay(arborium.ROOT / "arborium/languages/blood.toml")
+        language = tomllib.loads(arborium.render_manifest(overlay, False))["languages"]["blood"]
+        self.assertEqual(language["extensions"], ["blood"])
+        self.assertEqual(language["comment"], "// %s")
+        self.assertEqual(language["indent_width"], 4)
+        self.assertEqual(language["lsp"], {
+            "command": "blood",
+            "args": ["lsp"],
+            "root_markers": ["workspace.blood", "package.blood"],
+        })
+        self.assertNotIn("formatter", language)
+        readme = arborium.render_standalone_readme(overlay)
+        self.assertIn("`.blood`", readme)
+        self.assertNotIn("exact filenames", readme)
+
     def test_syntax_only_package_has_no_external_tool_requirements(self) -> None:
         overlay = arborium.load_overlay(self.write_overlay(self.overlay()))
 

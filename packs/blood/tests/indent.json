@@ -1,0 +1,37 @@
+[
+  {
+    "name": "nested match arms",
+    "language": "blood",
+    "source": "fn label(n: i64) -> str {\n    match n {\n\n    }\n}",
+    "line": 2,
+    "expected": 8
+  },
+  {
+    "name": "align else with if",
+    "language": "blood",
+    "source": "fn label(n: i64) -> str {\n    if n < 12 {\n        \"morning\"\n    } else {\n        \"later\"\n    }\n}",
+    "line": 3,
+    "expected": 4
+  },
+  {
+    "name": "balanced effect clauses before function body",
+    "language": "blood",
+    "source": "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {\n\n}",
+    "line": 1,
+    "expected": 4
+  },
+  {
+    "name": "ignore braces in raw strings and line comments",
+    "language": "blood",
+    "source": "test \"braces\" {\n    let text = r#\"{\"# // {\n\n}",
+    "line": 2,
+    "expected": 4
+  },
+  {
+    "name": "package manifest fields",
+    "language": "blood",
+    "source": "Package {\n\n}",
+    "line": 1,
+    "expected": 4
+  }
+]

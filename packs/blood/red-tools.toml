@@ -1,0 +1,6 @@
+schema_version = 1
+
+[languages.blood.lsp]
+method = "manual"
+upstream = { github = "anomalyco/blood" }
+instructions = "Install the Blood toolchain from https://blood-lang.org/ and add blood to PATH. Check that blood lsp -h shows the language server command."

@@ -16,6 +16,7 @@ To work with Codex, open this checkout and try the [add-red-language skill](.age
 
 ## Packs
 
+- [`packs/blood`](packs/blood) — Blood highlighting, indentation and `blood lsp` integration.
 - `packs/c` — C highlighting and clangd integration.
 - `packs/c-sharp` — C# highlighting and C# language server integration.
 - `packs/cpp` — C++ highlighting, inherited C queries, and clangd integration.
@@ -119,6 +120,7 @@ including any additional modules and subcommands.
 | CSS, HTML, JSON, PHP, Svelte, Vue | npm | npm |
 | Dockerfile | npm | Manual |
 | C, C++, C#, Go, Java, Kotlin, PowerShell, SQL, Swift, Zig | Manual | Manual |
+| Blood | Manual (`blood lsp`) | None |
 | tmux, including tmuxf | None | None |
 
 Red 0.16.3 ignores this file and can still use the tools on your `PATH`.

@@ -1,0 +1,19 @@
+namespace greeting
+
+/// Choose a greeting for the current hour.
+fn greeting_for(hour: i64) -> str {
+    if hour < 12 {
+        "Good morning"
+    } else {
+        "Hello"
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let message = greeting_for(9)
+    std.sys.Stdio.write_out("$message, Red!\n")?
+}
+
+test "noon" {
+    assert greeting_for(12) == "Hello"
+}

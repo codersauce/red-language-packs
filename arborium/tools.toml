@@ -44,6 +44,11 @@ instructions = "Use Node.js and npm. The vscode-langservers-extracted package pr
 version = "4.10.0"
 integrity = "sha512-EFf9uQI4dAKbzMQFjDvVm1xJq1DXAQvBEuEfPGrK/xzfsL5xWTfIuRr90NgfmqwO+IEt6vLZm9EOj6R66xIifg=="
 
+[manual.blood]
+commands = ["blood"]
+instructions = "Install the Blood toolchain from https://blood-lang.org/ and add blood to PATH. Check that blood lsp -h shows the language server command."
+github = "anomalyco/blood"
+
 [manual.clang-format]
 commands = ["clang-format"]
 instructions = "Install clang-format from LLVM for your platform. Match the major version used by your project. See https://clang.llvm.org/docs/ClangFormat.html."

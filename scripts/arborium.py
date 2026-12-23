@@ -649,8 +649,16 @@ def render_readme(overlay: dict, definition: Definition) -> str:
 def render_standalone_readme(overlay: dict) -> str:
     package = overlay["package"]
     grammars = grammar_overlays(overlay)
-    identifier = overlay["language"]["id"]
-    filenames = ", ".join(f"`{name}`" for name in overlay["language"].get("filenames", []))
+    language = overlay["language"]
+    identifier = language["id"]
+    filenames = ", ".join(f"`{name}`" for name in language.get("filenames", []))
+    extensions = ", ".join(f"`.{ext}`" for ext in language.get("extensions", []))
+    detection = []
+    if extensions:
+        detection.append(f"Recognizes {extensions} files.")
+    if filenames:
+        detection.append(f"Recognizes the exact filenames {filenames} in any directory.")
+        detection.append("Other config files keep their existing language detection.")
     provenance = "\n".join(
         f"- `{item['language']['id']}`: <{item['source']['repository']}>, "
         f"revision `{item['source']['revision']}`, license `{item['source']['license']}`"
@@ -675,8 +683,7 @@ def render_standalone_readme(overlay: dict) -> str:
     return (
         f"# {overlay['language'].get('name', identifier)} for Red\n\n"
         f"{package['description']}.\n\n"
-        f"Recognizes the exact filenames {filenames} in any directory. "
-        "Other config files keep their existing language detection.\n\n"
+        f"{' '.join(detection)}\n\n"
         "## Install\n\n"
         "Once published in the catalog, you can install and approve all native grammars "
         "in this package together. Use this option only for a build you trust.\n\n"

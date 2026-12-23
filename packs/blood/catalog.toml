@@ -1,0 +1,6 @@
+tier = "official"
+
+[[requirements]]
+command = "blood"
+purpose = "Hover, go-to-definition and diagnostics"
+optional = true

@@ -184,6 +184,7 @@ class ArboriumImportTests(unittest.TestCase):
         self.assertEqual(
             arborium.reviewed_languages(),
             [
+                "blood",
                 "c",
                 "c-sharp",
                 "cpp",
@@ -231,7 +232,7 @@ class ArboriumImportTests(unittest.TestCase):
                     (arborium.ROOT / "packs" / identifier / "red-plugin.toml").read_text()
                 )
                 if "formatter" not in overlay:
-                    self.assertEqual(identifier, "tmux")
+                    self.assertIn(identifier, {"blood", "tmux"})
                     self.assertNotIn("formatter", manifest["languages"][identifier])
                     continue
                 self.assertTrue(overlay["formatter"]["name"])
