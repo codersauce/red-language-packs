@@ -104,9 +104,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p base
-          if ! gh release download catalog-v1 --pattern v1.json --dir base; then
-            cp catalog/v1.json base/v1.json
-          fi
+          gh release download catalog-v1 --pattern v1.json --dir base
       - name: Merge released targets
         run: >-
           python scripts/merge_catalog.py
@@ -116,13 +114,4 @@ jobs:
       - name: Publish the stable catalog asset
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if gh release view catalog-v1 >/dev/null 2>&1; then
-            gh release upload catalog-v1 dist/v1.json --clobber
-          else
-            gh release create catalog-v1 dist/v1.json \
-              --target "$GITHUB_SHA" \
-              --title "Red language pack catalog v1" \
-              --notes "Machine-readable catalog consumed by Red. Native grammar approval remains explicit."
-          fi
+        run: gh release upload catalog-v1 dist/v1.json --clobber

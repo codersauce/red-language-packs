@@ -243,6 +243,12 @@ target-specific archives, publishes an immutable GitHub release, merges the
 new entry into the stable `catalog-v1` asset, and leaves other active packs at
 their current versions.
 
+The main branch validation summary lists manifest versions without a release
+tag. After pushing a tag, verify the release and check `red plugin catalog`.
+
+If the published catalog cannot be downloaded, the catalog job stops. Restore
+access and rerun the failed job. Never substitute the empty repository catalog.
+
 The workflow starts from the previously published catalog. Removing an overlay
 stops future builds but leaves its entry in that catalog. The merge script
 excludes `python-language` because Red bundles Python. Keep earlier release
